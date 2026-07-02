@@ -1,12 +1,11 @@
 const express = require('express');
 const router = express.Router();
 
-router.get('/', (req, res) => {
-    res.send('Hello, World!');
-});
+const {getHomePage, getAboutPage} = require('../controllers/homeController');
 
-router.get('/about', (req, res) => {
-    res.send('About Page');
-});
+//router.Method('/route', handler);
+router.get('/', getHomePage);
+
+router.get('/about', getAboutPage);
 
 module.exports = router;
